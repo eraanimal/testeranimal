@@ -21,10 +21,10 @@ const EmptyState = ({ onReset }: EmptyStateProps) => {
       </motion.div>
       
       <h2 className="text-2xl font-bold text-foreground mb-2">
-        No more pets nearby!
+        ¡No hay más mascotas cerca!
       </h2>
       <p className="text-muted-foreground mb-8 max-w-xs">
-        You've seen all the pets in your area. Check back later for new furry friends!
+        Has visto todas las mascotas de tu zona. ¡Vuelve más tarde para conocer nuevos amigos peludos!
       </p>
 
       <motion.button
@@ -34,7 +34,7 @@ const EmptyState = ({ onReset }: EmptyStateProps) => {
         className="flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-full font-semibold button-shadow hover:opacity-90 transition-opacity"
       >
         <RefreshCw className="w-5 h-5" />
-        Start Over
+        Empezar de nuevo
       </motion.button>
     </motion.div>
   );

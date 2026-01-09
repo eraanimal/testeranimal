@@ -50,20 +50,20 @@ const SwipeCard = ({ pet, onSwipe, isTop }: SwipeCardProps) => {
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
         </div>
 
-        {/* LIKE Stamp */}
+        {/* ME GUSTA Stamp */}
         <motion.div
           className="absolute top-8 left-6 border-4 border-like rounded-lg px-4 py-2 rotate-[-12deg]"
           style={{ opacity: likeOpacity }}
         >
-          <span className="text-like font-extrabold text-3xl tracking-wider">LIKE</span>
+          <span className="text-like font-extrabold text-2xl tracking-wider">ME GUSTA</span>
         </motion.div>
 
-        {/* NOPE Stamp */}
+        {/* NO Stamp */}
         <motion.div
           className="absolute top-8 right-6 border-4 border-nope rounded-lg px-4 py-2 rotate-[12deg]"
           style={{ opacity: nopeOpacity }}
         >
-          <span className="text-nope font-extrabold text-3xl tracking-wider">NOPE</span>
+          <span className="text-nope font-extrabold text-3xl tracking-wider">NO</span>
         </motion.div>
 
         {/* Pet Info */}

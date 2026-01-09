@@ -9,7 +9,7 @@ const Header = () => {
 
       <div className="flex items-center gap-2">
         <PawPrint className="w-8 h-8 text-primary" />
-        <h1 className="text-2xl font-extrabold text-gradient">PetMatch</h1>
+        <h1 className="text-2xl font-extrabold text-gradient">Eranimal</h1>
       </div>
 
       <button className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-secondary/80 transition-colors relative">
