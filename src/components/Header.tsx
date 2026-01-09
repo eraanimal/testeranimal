@@ -1,4 +1,5 @@
-import { PawPrint, User, MessageCircle } from "lucide-react";
+import { User, MessageCircle } from "lucide-react";
+import logoEranimal from "@/assets/logo-eranimal.png";
 
 const Header = () => {
   return (
@@ -7,10 +8,7 @@ const Header = () => {
         <User className="w-5 h-5 text-foreground" />
       </button>
 
-      <div className="flex items-center gap-2">
-        <PawPrint className="w-8 h-8 text-primary" />
-        <h1 className="text-2xl font-extrabold text-gradient">Eranimal</h1>
-      </div>
+      <img src={logoEranimal} alt="Eranimal" className="h-8" />
 
       <button className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-secondary/80 transition-colors relative">
         <MessageCircle className="w-5 h-5 text-foreground" />
