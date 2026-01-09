@@ -28,8 +28,8 @@ const Index = () => {
         setSwipeAnimation(null);
         setCurrentIndex((prev) => prev + 1);
 
-        // Random chance of match on like
-        if (direction === "right" && Math.random() > 0.5) {
+        // Match when liking Mara
+        if (direction === "right" && pet.name === "Mara") {
           setTimeout(() => setMatchedPet(pet), 300);
         }
       }, 400);
