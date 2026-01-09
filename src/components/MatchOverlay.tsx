@@ -38,10 +38,10 @@ const MatchOverlay = ({ pet, onClose }: MatchOverlayProps) => {
             </div>
 
             <h2 className="text-3xl font-extrabold text-gradient mb-2">
-              It's a Match!
+              ¡Es un Match!
             </h2>
             <p className="text-muted-foreground mb-6">
-              You and <span className="font-bold text-foreground">{pet.name}</span> liked each other!
+              ¡Tú y <span className="font-bold text-foreground">{pet.name}</span> os habéis gustado!
             </p>
 
             {/* Pet Image */}
@@ -62,7 +62,7 @@ const MatchOverlay = ({ pet, onClose }: MatchOverlayProps) => {
                 className="flex-1 py-3 bg-primary text-primary-foreground rounded-full font-semibold flex items-center justify-center gap-2"
               >
                 <MessageCircle className="w-5 h-5" />
-                Contact Shelter
+                Contactar Refugio
               </motion.button>
               <motion.button
                 whileHover={{ scale: 1.05 }}

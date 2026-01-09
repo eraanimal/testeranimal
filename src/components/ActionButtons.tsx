@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { X, Heart, RotateCcw, Star } from "lucide-react";
+import { X, Heart, RotateCcw, Bookmark } from "lucide-react";
 
 interface ActionButtonsProps {
   onNope: () => void;
@@ -44,7 +44,7 @@ const ActionButtons = ({ onNope, onLike, onUndo, onSuperLike, canUndo }: ActionB
         onClick={onSuperLike}
         className="action-button border-2 border-superlike bg-superlike/10 text-superlike hover:bg-superlike hover:text-superlike-foreground transition-colors"
       >
-        <Star className="w-6 h-6" fill="currentColor" />
+        <Heart className="w-6 h-6" fill="currentColor" />
       </motion.button>
 
       {/* Like Button */}
@@ -57,13 +57,13 @@ const ActionButtons = ({ onNope, onLike, onUndo, onSuperLike, canUndo }: ActionB
         <Heart className="w-8 h-8" fill="currentColor" />
       </motion.button>
 
-      {/* Info placeholder for symmetry */}
+      {/* Save Button */}
       <motion.button
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         className="action-button border-2 border-info bg-info/10 text-info hover:bg-info/20"
       >
-        <Star className="w-6 h-6" />
+        <Bookmark className="w-6 h-6" />
       </motion.button>
     </div>
   );
