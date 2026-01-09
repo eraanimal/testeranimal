@@ -1,14 +1,12 @@
 import { User, MessageCircle } from "lucide-react";
 import logoEranimal from "@/assets/logo-eranimal.png";
-
 const Header = () => {
-  return (
-    <header className="flex items-center justify-between px-6 py-4">
+  return <header className="flex items-center justify-between px-6 py-4">
       <button className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-secondary/80 transition-colors">
         <User className="w-5 h-5 text-foreground" />
       </button>
 
-      <img src={logoEranimal} alt="Eranimal" className="h-8" />
+      <img alt="Eranimal" className="h-8" src="/lovable-uploads/8af17e8d-401d-4eac-a233-df17ad4bed15.svg" />
 
       <button className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-secondary/80 transition-colors relative">
         <MessageCircle className="w-5 h-5 text-foreground" />
@@ -16,8 +14,6 @@ const Header = () => {
           3
         </span>
       </button>
-    </header>
-  );
+    </header>;
 };
-
 export default Header;
