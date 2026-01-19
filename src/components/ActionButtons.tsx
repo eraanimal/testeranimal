@@ -1,15 +1,14 @@
 import { motion } from "framer-motion";
-import { X, RotateCcw, Bookmark, Star, PawPrint } from "lucide-react";
+import { X, RotateCcw, Bookmark, PawPrint } from "lucide-react";
 
 interface ActionButtonsProps {
   onNope: () => void;
   onLike: () => void;
   onUndo: () => void;
-  onSuperLike: () => void;
   canUndo: boolean;
 }
 
-const ActionButtons = ({ onNope, onLike, onUndo, onSuperLike, canUndo }: ActionButtonsProps) => {
+const ActionButtons = ({ onNope, onLike, onUndo, canUndo }: ActionButtonsProps) => {
   return (
     <div className="flex items-center justify-center gap-4">
       {/* Undo Button */}
@@ -37,15 +36,6 @@ const ActionButtons = ({ onNope, onLike, onUndo, onSuperLike, canUndo }: ActionB
         <X className="w-8 h-8" strokeWidth={3} />
       </motion.button>
 
-      {/* Super Like Button */}
-      <motion.button
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        onClick={onSuperLike}
-        className="action-button border-2 border-superlike bg-superlike/10 text-superlike hover:bg-superlike hover:text-superlike-foreground transition-colors"
-      >
-        <Star className="w-6 h-6" fill="currentColor" />
-      </motion.button>
 
       {/* Like Button */}
       <motion.button

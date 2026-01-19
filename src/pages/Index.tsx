@@ -49,9 +49,6 @@ const Index = () => {
     setMatchedPet(null);
   }, []);
 
-  const handleSuperLike = useCallback(() => {
-    handleSwipe("right");
-  }, [handleSwipe]);
 
   return (
     <div className="h-[100dvh] flex flex-col bg-background overflow-hidden">
@@ -106,7 +103,6 @@ const Index = () => {
             onNope={() => handleSwipe("left")}
             onLike={() => handleSwipe("right")}
             onUndo={handleUndo}
-            onSuperLike={handleSuperLike}
             canUndo={canUndo}
           />
         </motion.div>

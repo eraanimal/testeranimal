@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart, MessageCircle, X } from "lucide-react";
+import { PawPrint, MessageCircle, X } from "lucide-react";
 import { Pet } from "@/data/pets";
 
 interface MatchOverlayProps {
@@ -23,25 +23,25 @@ const MatchOverlay = ({ pet, onClose }: MatchOverlayProps) => {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.5, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
-            className="bg-card rounded-3xl p-8 m-6 max-w-sm w-full text-center"
+            className="bg-white rounded-3xl p-8 m-6 max-w-sm w-full text-center"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Hearts Animation */}
+            {/* Paw Animation */}
             <div className="relative mb-6">
               <motion.div
                 animate={{ scale: [1, 1.2, 1] }}
                 transition={{ duration: 1, repeat: Infinity }}
                 className="w-20 h-20 mx-auto bg-like/20 rounded-full flex items-center justify-center"
               >
-                <Heart className="w-10 h-10 text-like" fill="currentColor" />
+                <PawPrint className="w-10 h-10 text-like" fill="currentColor" />
               </motion.div>
             </div>
 
             <h2 className="text-3xl font-extrabold text-gradient mb-2">
-              ¡Es un Match!
+              ¡Guau, guau!
             </h2>
             <p className="text-muted-foreground mb-6">
-              ¡Tú y <span className="font-bold text-foreground">{pet.name}</span> os habéis gustado!
+              <span className="font-bold text-foreground">{pet.name}</span> podría ser parte de tu tribu · 92 %
             </p>
 
             {/* Pet Image */}
