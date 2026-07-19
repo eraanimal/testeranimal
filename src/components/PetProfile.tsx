@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowLeft,
   User2,
@@ -22,15 +22,16 @@ import {
   Box,
   Link2,
   Heart,
+  ChevronUp,
 } from "lucide-react";
-import { useState } from "react";
-import { Pet, getLifeStage } from "@/data/pets";
+import { useRef, useState } from "react";
+import { Pet, getLifeStage, Match } from "@/data/pets";
 import PhotoGallery from "./PhotoGallery";
 
 interface PetProfileProps {
   pet: Pet;
+  match?: Match;
   onClose: () => void;
-  onAdopt: () => void;
 }
 
 const objectIcon = (label: string) => {
@@ -101,9 +102,21 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
   </section>
 );
 
-const PetProfile = ({ pet, onClose, onAdopt }: PetProfileProps) => {
+const PetProfile = ({ pet, match, onClose }: PetProfileProps) => {
   const [galleryIndex, setGalleryIndex] = useState<number | null>(null);
+  const [mainPhoto, setMainPhoto] = useState(0);
   const stage = getLifeStage(pet.ageMonths);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const { scrollY } = useScroll({ container: scrollRef });
+  const hintOpacity = useTransform(scrollY, [0, 120], [1, 0]);
+
+  const scrollToInfo = () => {
+    scrollRef.current?.scrollTo({ top: window.innerHeight * 0.85, behavior: "smooth" });
+  };
+
+  const handleAdopt = () => {
+    window.open(pet.adoptionUrl, "_blank", "noopener,noreferrer");
+  };
 
   return (
     <motion.div
@@ -111,51 +124,103 @@ const PetProfile = ({ pet, onClose, onAdopt }: PetProfileProps) => {
       animate={{ y: 0 }}
       exit={{ y: "100%" }}
       transition={{ type: "spring", damping: 30, stiffness: 260 }}
+      ref={scrollRef}
       className="fixed inset-0 z-40 bg-background overflow-y-auto"
     >
-      {/* Header image */}
-      <div className="relative h-80 w-full">
-        <button
-          onClick={() => setGalleryIndex(0)}
-          className="absolute inset-0 w-full h-full"
-        >
-          <img
-            src={pet.image}
-            alt={pet.name}
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-background" />
-        </button>
+      {/* Immersive photo hero */}
+      <div className="relative h-[92vh] w-full bg-black">
+        <motion.img
+          key={mainPhoto}
+          initial={{ opacity: 0, scale: 1.04 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5 }}
+          src={pet.gallery[mainPhoto]}
+          alt={pet.name}
+          onClick={() => setGalleryIndex(mainPhoto)}
+          className="absolute inset-0 w-full h-full object-cover cursor-zoom-in"
+        />
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/60 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-black/85 via-black/30 to-transparent pointer-events-none" />
 
         <button
           onClick={onClose}
-          className="absolute top-4 left-4 w-11 h-11 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center hover:bg-white transition-colors z-10"
+          className="absolute top-4 left-4 w-11 h-11 rounded-full bg-white/90 backdrop-blur flex items-center justify-center hover:bg-white transition-colors z-10"
         >
           <ArrowLeft className="w-5 h-5 text-foreground" />
         </button>
 
-        <div className="absolute bottom-4 left-4 right-4 text-white pointer-events-none">
-          <h1 className="text-4xl font-extrabold drop-shadow-lg">{pet.name}</h1>
-          <p className="text-lg opacity-95 drop-shadow">{pet.breed}</p>
-        </div>
-      </div>
+        {match && (
+          <div className="absolute top-4 right-4 bg-white rounded-2xl px-4 py-2 shadow-xl z-10">
+            <p className="text-2xl font-extrabold text-primary leading-none">
+              {match.percent}
+              <span className="text-sm align-top">%</span>
+            </p>
+            <p className="text-[9px] uppercase tracking-widest text-muted-foreground font-bold">
+              Match
+            </p>
+          </div>
+        )}
 
-      {/* Thumbnails */}
-      <div className="px-4 -mt-8 relative z-10 mb-6">
-        <div className="flex gap-2 overflow-x-auto pb-2">
+        {/* Thumbnails */}
+        <div className="absolute top-20 left-1/2 -translate-x-1/2 flex gap-2 z-10">
           {pet.gallery.map((img, i) => (
             <button
               key={i}
-              onClick={() => setGalleryIndex(i)}
-              className="flex-shrink-0 w-20 h-20 rounded-xl overflow-hidden border-2 border-white card-shadow"
+              onClick={() => setMainPhoto(i)}
+              className={`w-14 h-14 rounded-xl overflow-hidden border-2 transition-all ${
+                mainPhoto === i ? "border-white scale-110" : "border-white/40"
+              }`}
             >
-              <img src={img} alt={`${pet.name} ${i + 1}`} className="w-full h-full object-cover" />
+              <img src={img} alt="" className="w-full h-full object-cover" />
             </button>
           ))}
         </div>
+
+        <div className="absolute bottom-24 left-6 right-6 text-white pointer-events-none">
+          <h1 className="text-5xl font-extrabold drop-shadow-lg">{pet.name}</h1>
+          <p className="text-lg opacity-95 drop-shadow">
+            {pet.gender} · {pet.size.toLowerCase()} · {pet.age}
+          </p>
+          <p className="text-sm opacity-85 drop-shadow">{pet.breed}</p>
+        </div>
+
+        <motion.button
+          style={{ opacity: hintOpacity }}
+          onClick={scrollToInfo}
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-white z-10"
+        >
+          <motion.div
+            animate={{ y: [0, -6, 0] }}
+            transition={{ duration: 1.6, repeat: Infinity }}
+            className="flex flex-col items-center"
+          >
+            <ChevronUp className="w-6 h-6" />
+            <span className="text-xs font-semibold tracking-wide">
+              Descubre por qué sois match
+            </span>
+          </motion.div>
+        </motion.button>
       </div>
 
       <div className="px-4 pb-32">
+        {match && (
+          <Section title="Por qué sois match">
+            <div className="flex items-start gap-4">
+              <div className="flex-shrink-0 w-16 h-16 rounded-2xl bg-primary/10 flex flex-col items-center justify-center">
+                <span className="text-2xl font-extrabold text-primary leading-none">
+                  {match.percent}%
+                </span>
+                <span className="text-[9px] uppercase tracking-wider text-muted-foreground font-bold mt-0.5">
+                  Match
+                </span>
+              </div>
+              <p className="text-sm text-foreground leading-relaxed flex-1">
+                {match.reason}
+              </p>
+            </div>
+          </Section>
+        )}
+
         {/* Basic info */}
         <Section title="Ficha">
           <InfoRow icon={User2} label="Nombre" value={pet.name} />
@@ -249,7 +314,7 @@ const PetProfile = ({ pet, onClose, onAdopt }: PetProfileProps) => {
         <motion.button
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          onClick={onAdopt}
+          onClick={handleAdopt}
           className="w-full max-w-md mx-auto block py-4 bg-primary text-primary-foreground rounded-full font-bold text-lg button-shadow"
         >
           Quiero adoptar a {pet.name}
