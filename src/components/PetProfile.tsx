@@ -23,6 +23,9 @@ import {
   Link2,
   Heart,
   ChevronUp,
+  ChevronLeft,
+  ChevronRight,
+  FileText,
 } from "lucide-react";
 import { useRef, useState } from "react";
 import { Pet, getLifeStage, Match } from "@/data/pets";
@@ -32,6 +35,7 @@ interface PetProfileProps {
   pet: Pet;
   match?: Match;
   onClose: () => void;
+  onAdopt: () => void;
 }
 
 const objectIcon = (label: string) => {
@@ -102,7 +106,7 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
   </section>
 );
 
-const PetProfile = ({ pet, match, onClose }: PetProfileProps) => {
+const PetProfile = ({ pet, match, onClose, onAdopt }: PetProfileProps) => {
   const [galleryIndex, setGalleryIndex] = useState<number | null>(null);
   const [mainPhoto, setMainPhoto] = useState(0);
   const stage = getLifeStage(pet.ageMonths);
@@ -114,9 +118,9 @@ const PetProfile = ({ pet, match, onClose }: PetProfileProps) => {
     scrollRef.current?.scrollTo({ top: window.innerHeight * 0.85, behavior: "smooth" });
   };
 
-  const handleAdopt = () => {
-    window.open(pet.adoptionUrl, "_blank", "noopener,noreferrer");
-  };
+  const goPrev = () =>
+    setMainPhoto((i) => (i - 1 + pet.gallery.length) % pet.gallery.length);
+  const goNext = () => setMainPhoto((i) => (i + 1) % pet.gallery.length);
 
   return (
     <motion.div
@@ -129,16 +133,28 @@ const PetProfile = ({ pet, match, onClose }: PetProfileProps) => {
     >
       {/* Immersive photo hero */}
       <div className="relative h-[92vh] w-full bg-black">
-        <motion.img
-          key={mainPhoto}
-          initial={{ opacity: 0, scale: 1.04 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-          src={pet.gallery[mainPhoto]}
-          alt={pet.name}
-          onClick={() => setGalleryIndex(mainPhoto)}
-          className="absolute inset-0 w-full h-full object-cover cursor-zoom-in"
-        />
+        <motion.div
+          className="absolute inset-0 touch-pan-y"
+          drag="x"
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.2}
+          onDragEnd={(_, info) => {
+            if (info.offset.x < -60) goNext();
+            else if (info.offset.x > 60) goPrev();
+          }}
+        >
+          <motion.img
+            key={mainPhoto}
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.4 }}
+            src={pet.gallery[mainPhoto]}
+            alt={pet.name}
+            onClick={() => setGalleryIndex(mainPhoto)}
+            className="absolute inset-0 w-full h-full object-cover cursor-zoom-in select-none pointer-events-auto"
+            draggable={false}
+          />
+        </motion.div>
         <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/60 to-transparent pointer-events-none" />
         <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-black/85 via-black/30 to-transparent pointer-events-none" />
 
@@ -160,6 +176,22 @@ const PetProfile = ({ pet, match, onClose }: PetProfileProps) => {
             </p>
           </div>
         )}
+
+        {/* Desktop arrows */}
+        <button
+          onClick={goPrev}
+          aria-label="Foto anterior"
+          className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/80 hover:bg-white items-center justify-center z-10"
+        >
+          <ChevronLeft className="w-5 h-5 text-foreground" />
+        </button>
+        <button
+          onClick={goNext}
+          aria-label="Foto siguiente"
+          className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/80 hover:bg-white items-center justify-center z-10"
+        >
+          <ChevronRight className="w-5 h-5 text-foreground" />
+        </button>
 
         {/* Thumbnails */}
         <div className="absolute top-20 left-1/2 -translate-x-1/2 flex gap-2 z-10">
@@ -307,6 +339,20 @@ const PetProfile = ({ pet, match, onClose }: PetProfileProps) => {
             <p className="text-sm text-foreground leading-relaxed">{pet.personality}</p>
           </div>
         </Section>
+
+        {/* Description */}
+        <Section title="Descripción">
+          <div className="flex gap-3">
+            <FileText className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+            <p className="text-sm text-foreground leading-relaxed whitespace-pre-line">
+              {pet.description || (
+                <span className="text-muted-foreground italic">
+                  Descripción próximamente.
+                </span>
+              )}
+            </p>
+          </div>
+        </Section>
       </div>
 
       {/* Adopt button */}
@@ -314,7 +360,7 @@ const PetProfile = ({ pet, match, onClose }: PetProfileProps) => {
         <motion.button
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          onClick={handleAdopt}
+          onClick={onAdopt}
           className="w-full max-w-md mx-auto block py-4 bg-primary text-primary-foreground rounded-full font-bold text-lg button-shadow"
         >
           Quiero adoptar a {pet.name}
