@@ -6,11 +6,13 @@ import WelcomeScreen from "@/components/WelcomeScreen";
 import ProfileSelect from "@/components/ProfileSelect";
 import MatchResults from "@/components/MatchResults";
 import PetProfile from "@/components/PetProfile";
+import ContactScreen from "@/components/ContactScreen";
 
 const Index = () => {
   const [showWelcome, setShowWelcome] = useState(true);
   const [jurorId, setJurorId] = useState<JurorId | null>(null);
   const [selected, setSelected] = useState<{ pet: Pet; match: Match } | null>(null);
+  const [showContact, setShowContact] = useState(false);
 
   const handleSelectPet = (pet: Pet) => {
     if (!jurorId) return;
@@ -26,7 +28,7 @@ const Index = () => {
 
       <Header />
 
-      <main className="flex-1">
+      <main className="flex-1 w-full">
         <AnimatePresence mode="wait">
           {!jurorId ? (
             <motion.div key="select">
@@ -50,8 +52,13 @@ const Index = () => {
             pet={selected.pet}
             match={selected.match}
             onClose={() => setSelected(null)}
+            onAdopt={() => setShowContact(true)}
           />
         )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {showContact && <ContactScreen onClose={() => setShowContact(false)} />}
       </AnimatePresence>
     </div>
   );
