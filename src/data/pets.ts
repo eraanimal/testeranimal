@@ -41,6 +41,7 @@ export interface Pet {
   objects: ObjectContact[];
   personality: string;
   adoptionUrl: string;
+  description?: string;
 }
 
 export type JurorId = "gabriel" | "elena" | "sergi" | "publico";
