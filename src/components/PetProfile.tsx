@@ -339,6 +339,20 @@ const PetProfile = ({ pet, match, onClose, onAdopt }: PetProfileProps) => {
             <p className="text-sm text-foreground leading-relaxed">{pet.personality}</p>
           </div>
         </Section>
+
+        {/* Description */}
+        <Section title="Descripción">
+          <div className="flex gap-3">
+            <FileText className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+            <p className="text-sm text-foreground leading-relaxed whitespace-pre-line">
+              {pet.description || (
+                <span className="text-muted-foreground italic">
+                  Descripción próximamente.
+                </span>
+              )}
+            </p>
+          </div>
+        </Section>
       </div>
 
       {/* Adopt button */}
