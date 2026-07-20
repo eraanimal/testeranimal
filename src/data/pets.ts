@@ -1,29 +1,67 @@
-const galleryOrder = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
+import deva1 from "@/assets/pets/Deva/a_76841743394511.jpg";
+import deva2 from "@/assets/pets/Deva/a_76841743394512.jpg";
+import deva3 from "@/assets/pets/Deva/a_76841743394514.jpg";
+import deva4 from "@/assets/pets/Deva/a_76841743394515.jpg";
+import deva5 from "@/assets/pets/Deva/a_76841743394535.jpg";
+import foc1 from "@/assets/pets/Foc/Foc 1.jpg";
+import foc2 from "@/assets/pets/Foc/IMG_9834.jpg";
+import foc3 from "@/assets/pets/Foc/IMG_9835.jpg";
+import foc4 from "@/assets/pets/Foc/IMG_9838.jpg";
+import kenia1 from "@/assets/pets/Kenia/Kenia 1.jpg";
+import kenia2 from "@/assets/pets/Kenia/Kenia 2.jpg";
+import kenia3 from "@/assets/pets/Kenia/a_71411699560629.jpg";
+import kenia4 from "@/assets/pets/Kenia/a_71411700351146.jpg";
+import kenia5 from "@/assets/pets/Kenia/a_71411700351147.jpg";
+import kenia6 from "@/assets/pets/Kenia/a_71411711442138.jpg";
+import kenia7 from "@/assets/pets/Kenia/a_71411720541502.jpg";
+import marla1 from "@/assets/pets/Marla/IMG_0028.jpg";
+import marla2 from "@/assets/pets/Marla/IMG_0904.jpg";
+import marla3 from "@/assets/pets/Marla/IMG_0907.jpg";
+import marla4 from "@/assets/pets/Marla/IMG_0912.jpg";
+import marla5 from "@/assets/pets/Marla/IMG_0913.jpg";
+import marla6 from "@/assets/pets/Marla/IMG_0914.jpg";
+import marla7 from "@/assets/pets/Marla/IMG_0915.jpg";
+import marla8 from "@/assets/pets/Marla/IMG_0916.jpg";
+import marla9 from "@/assets/pets/Marla/IMG_0918.jpg";
+import marla10 from "@/assets/pets/Marla/IMG_0922.jpg";
+import marla11 from "@/assets/pets/Marla/IMG_0923.jpg";
+import negri1 from "@/assets/pets/Negri/Negri 1.jpg";
+import negri2 from "@/assets/pets/Negri/Negri 2.jpg";
+import negri3 from "@/assets/pets/Negri/Negri 3.jpg";
+import negri4 from "@/assets/pets/Negri/Negri 4.jpg";
+import negri5 from "@/assets/pets/Negri/Negri 5.jpg";
+import olaf1 from "@/assets/pets/Olaf/IMG_9841.jpg";
+import olaf2 from "@/assets/pets/Olaf/IMG_9842.jpg";
+import olaf3 from "@/assets/pets/Olaf/IMG_9843.jpg";
+import olaf4 from "@/assets/pets/Olaf/IMG_9844.jpg";
+import pixel1 from "@/assets/pets/Pixel/a_63281733911377.jpg";
+import pixel2 from "@/assets/pets/Pixel/a_63281733911380.jpg";
+import pixel3 from "@/assets/pets/Pixel/a_63281733911408.jpg";
+import pixel4 from "@/assets/pets/Pixel/a_63281733911439.jpg";
+import pixel5 from "@/assets/pets/Pixel/a_63281775147892.jpg";
+import pixel6 from "@/assets/pets/Pixel/IMG_9839.jpg";
+import sky1 from "@/assets/pets/Sky/Sky 1.jpg";
+import sky2 from "@/assets/pets/Sky/Sky 2.jpg";
+import sky3 from "@/assets/pets/Sky/Sky 3.jpg";
+import sky4 from "@/assets/pets/Sky/Sky 4.jpg";
+import tom1 from "@/assets/pets/Tom/Tom 1.jpg";
+import tom2 from "@/assets/pets/Tom/Tom 2.jpg";
+import tom3 from "@/assets/pets/Tom/Tom 3.jpg";
+import tom4 from "@/assets/pets/Tom/Tom 4.jpg";
+import tom5 from "@/assets/pets/Tom/Tom 5.jpg";
+import tom6 from "@/assets/pets/Tom/Tom 6.jpg";
+import tom7 from "@/assets/pets/Tom/Tom 7.jpg";
+import tom8 from "@/assets/pets/Tom/Tom 8.jpg";
 
-const isNumberedForPet = (path: string) => {
-  const parts = path.split("/");
-  const folder = parts[parts.length - 2]?.toLocaleLowerCase() ?? "";
-  const filename = parts[parts.length - 1]?.toLocaleLowerCase() ?? "";
-  return filename.startsWith(`${folder} `) || filename.startsWith(`${folder}-`);
-};
-
-const localGallery = (modules: Record<string, string>) =>
-  Object.entries(modules)
-    .sort(([pathA], [pathB]) => {
-      const priority = Number(isNumberedForPet(pathB)) - Number(isNumberedForPet(pathA));
-      return priority || galleryOrder.compare(pathA, pathB);
-    })
-    .map(([, url]) => url);
-
-const pixel = localGallery(import.meta.glob<string>("/src/assets/pets/Pixel/*.{jpg,JPG,jpeg,JPEG,png,PNG}", { eager: true, import: "default", query: "?url" }));
-const sky = localGallery(import.meta.glob<string>("/src/assets/pets/Sky/*.{jpg,JPG,jpeg,JPEG,png,PNG}", { eager: true, import: "default", query: "?url" }));
-const foc = localGallery(import.meta.glob<string>("/src/assets/pets/Foc/*.{jpg,JPG,jpeg,JPEG,png,PNG}", { eager: true, import: "default", query: "?url" }));
-const deva = localGallery(import.meta.glob<string>("/src/assets/pets/Deva/*.{jpg,JPG,jpeg,JPEG,png,PNG}", { eager: true, import: "default", query: "?url" }));
-const kenia = localGallery(import.meta.glob<string>("/src/assets/pets/Kenia/*.{jpg,JPG,jpeg,JPEG,png,PNG}", { eager: true, import: "default", query: "?url" }));
-const marla = localGallery(import.meta.glob<string>("/src/assets/pets/Marla/*.{jpg,JPG,jpeg,JPEG,png,PNG}", { eager: true, import: "default", query: "?url" }));
-const negri = localGallery(import.meta.glob<string>("/src/assets/pets/Negri/*.{jpg,JPG,jpeg,JPEG,png,PNG}", { eager: true, import: "default", query: "?url" }));
-const olaf = localGallery(import.meta.glob<string>("/src/assets/pets/Olaf/*.{jpg,JPG,jpeg,JPEG,png,PNG}", { eager: true, import: "default", query: "?url" }));
-const tom = localGallery(import.meta.glob<string>("/src/assets/pets/Tom/*.{jpg,JPG,jpeg,JPEG,png,PNG}", { eager: true, import: "default", query: "?url" }));
+const deva = [deva1, deva2, deva3, deva4, deva5];
+const foc = [foc1, foc2, foc3, foc4];
+const kenia = [kenia1, kenia2, kenia3, kenia4, kenia5, kenia6, kenia7];
+const marla = [marla1, marla2, marla3, marla4, marla5, marla6, marla7, marla8, marla9, marla10, marla11];
+const negri = [negri1, negri2, negri3, negri4, negri5];
+const olaf = [olaf1, olaf2, olaf3, olaf4];
+const pixel = [pixel1, pixel2, pixel3, pixel4, pixel5, pixel6];
+const sky = [sky1, sky2, sky3, sky4];
+const tom = [tom1, tom2, tom3, tom4, tom5, tom6, tom7, tom8];
 
 export type LifeStage = "Cachorro" | "Joven" | "Adulto" | "Senior";
 
