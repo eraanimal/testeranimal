@@ -25,7 +25,7 @@ const WelcomeScreen = ({ onEnter }: WelcomeScreenProps) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.1 }}
-          className="text-sm uppercase tracking-[0.35em] text-muted-foreground mb-6"
+          className="text-sm uppercase tracking-[0.35em] text-muted-foreground mb-3"
         >
           Bienvenido a
         </motion.p>
@@ -36,7 +36,7 @@ const WelcomeScreen = ({ onEnter }: WelcomeScreenProps) => {
           transition={{ delay: 0.15, type: "spring", stiffness: 160 }}
           src={logoEranimal}
           alt="Eranimal"
-          className="w-[60vw] max-w-md h-auto mb-8"
+          className="w-[85vw] max-w-2xl h-auto mb-3"
         />
 
         <motion.p

@@ -4,8 +4,9 @@ import {
   Globe,
   Instagram,
   Mail,
-  Phone,
   Linkedin,
+  Youtube,
+  MessageCircle,
   Music2,
 } from "lucide-react";
 import { eranimalContact } from "@/config/contact";
@@ -15,34 +16,74 @@ interface Props {
 }
 
 type Item = {
-  key: keyof typeof eranimalContact;
   label: string;
+  value: string;
+  href: string;
   icon: any;
-  href: (v: string) => string;
+  external: boolean;
   accent: string;
 };
 
 const items: Item[] = [
-  { key: "website", label: "Web", icon: Globe, href: (v) => v, accent: "text-primary" },
-  { key: "instagram", label: "Instagram", icon: Instagram, href: (v) => v, accent: "text-accent" },
-  { key: "email", label: "Email", icon: Mail, href: (v) => `mailto:${v}`, accent: "text-primary" },
-  { key: "phone", label: "Teléfono", icon: Phone, href: (v) => `tel:${v}`, accent: "text-accent" },
-  { key: "linkedin", label: "LinkedIn", icon: Linkedin, href: (v) => v, accent: "text-primary" },
-  { key: "tiktok", label: "TikTok", icon: Music2, href: (v) => v, accent: "text-accent" },
+  {
+    label: "WhatsApp",
+    value: eranimalContact.whatsapp,
+    href: eranimalContact.whatsappUrl,
+    icon: MessageCircle,
+    external: true,
+    accent: "text-primary",
+  },
+  {
+    label: "Email",
+    value: eranimalContact.email,
+    href: `mailto:${eranimalContact.email}`,
+    icon: Mail,
+    external: false,
+    accent: "text-accent",
+  },
+  {
+    label: "Web",
+    value: eranimalContact.website,
+    href: eranimalContact.website,
+    icon: Globe,
+    external: true,
+    accent: "text-primary",
+  },
+  {
+    label: "LinkedIn",
+    value: eranimalContact.linkedin,
+    href: eranimalContact.linkedin,
+    icon: Linkedin,
+    external: true,
+    accent: "text-accent",
+  },
+  {
+    label: "YouTube",
+    value: eranimalContact.youtube,
+    href: eranimalContact.youtube,
+    icon: Youtube,
+    external: true,
+    accent: "text-primary",
+  },
+  {
+    label: "Instagram",
+    value: eranimalContact.instagram,
+    href: eranimalContact.instagram,
+    icon: Instagram,
+    external: true,
+    accent: "text-accent",
+  },
+  {
+    label: "TikTok",
+    value: eranimalContact.tiktok,
+    href: eranimalContact.tiktok,
+    icon: Music2,
+    external: true,
+    accent: "text-primary",
+  },
 ];
 
 const ContactScreen = ({ onClose }: Props) => {
-  const handleClick = (item: Item) => {
-    const value = eranimalContact[item.key];
-    if (!value) return;
-    const href = item.href(value);
-    if (item.key === "email" || item.key === "phone") {
-      window.location.href = href;
-    } else {
-      window.open(href, "_blank", "noopener,noreferrer");
-    }
-  };
-
   return (
     <motion.div
       initial={{ y: "100%" }}
@@ -74,34 +115,29 @@ const ContactScreen = ({ onClose }: Props) => {
         <div className="grid gap-3 sm:grid-cols-2">
           {items.map((item, i) => {
             const Icon = item.icon;
-            const value = eranimalContact[item.key];
-            const disabled = !value;
             return (
-              <motion.button
-                key={item.key}
+              <motion.a
+                key={item.label}
+                href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.05 * i + 0.1 }}
-                whileHover={disabled ? undefined : { y: -2 }}
-                whileTap={disabled ? undefined : { scale: 0.98 }}
-                onClick={() => handleClick(item)}
-                disabled={disabled}
-                className={`flex items-center gap-4 p-4 rounded-2xl bg-white border-2 border-border card-shadow text-left transition-colors ${
-                  disabled ? "opacity-60 cursor-not-allowed" : "hover:border-primary"
-                }`}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                className="flex items-center gap-4 p-4 rounded-2xl bg-white border-2 border-border card-shadow text-left transition-colors hover:border-primary"
               >
                 <div
                   className={`w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 ${item.accent}`}
                 >
                   <Icon className="w-5 h-5" />
                 </div>
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <p className="text-base font-bold text-foreground">{item.label}</p>
-                  <p className="text-xs text-muted-foreground truncate">
-                    {value || "Próximamente"}
-                  </p>
+                  <p className="text-xs text-muted-foreground truncate">{item.value}</p>
                 </div>
-              </motion.button>
+              </motion.a>
             );
           })}
         </div>
