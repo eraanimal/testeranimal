@@ -129,10 +129,10 @@ const PetProfile = ({ pet, match, onClose, onAdopt }: PetProfileProps) => {
       exit={{ y: "100%" }}
       transition={{ type: "spring", damping: 30, stiffness: 260 }}
       ref={scrollRef}
-      className="fixed inset-0 z-40 bg-background overflow-y-auto"
+      className="fixed inset-0 z-40 w-full max-w-full bg-background overflow-x-hidden overflow-y-auto overscroll-x-none"
     >
       {/* Immersive photo hero */}
-      <div className="relative h-[92vh] w-full bg-black">
+      <div className="relative h-[92vh] w-full overflow-hidden bg-black">
         <motion.div
           className="absolute inset-0 touch-pan-y"
           drag="x"
@@ -194,7 +194,7 @@ const PetProfile = ({ pet, match, onClose, onAdopt }: PetProfileProps) => {
         </button>
 
         {/* Thumbnails */}
-        <div className="absolute top-20 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+        <div className="absolute top-20 left-1/2 flex max-w-[calc(100%-2rem)] -translate-x-1/2 gap-2 overflow-x-auto p-1 z-10">
           {pet.gallery.map((img, i) => (
             <button
               key={i}

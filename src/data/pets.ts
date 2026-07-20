@@ -1,6 +1,18 @@
+const galleryOrder = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
+
+const isNumberedForPet = (path: string) => {
+  const parts = path.split("/");
+  const folder = parts[parts.length - 2]?.toLocaleLowerCase() ?? "";
+  const filename = parts[parts.length - 1]?.toLocaleLowerCase() ?? "";
+  return filename.startsWith(`${folder} `) || filename.startsWith(`${folder}-`);
+};
+
 const localGallery = (modules: Record<string, string>) =>
   Object.entries(modules)
-    .sort(([pathA], [pathB]) => pathA.localeCompare(pathB, undefined, { numeric: true }))
+    .sort(([pathA], [pathB]) => {
+      const priority = Number(isNumberedForPet(pathB)) - Number(isNumberedForPet(pathA));
+      return priority || galleryOrder.compare(pathA, pathB);
+    })
     .map(([, url]) => url);
 
 const pixel = localGallery(import.meta.glob<string>("/src/assets/pets/Pixel/*.{jpg,JPG,jpeg,JPEG,png,PNG}", { eager: true, import: "default", query: "?url" }));
