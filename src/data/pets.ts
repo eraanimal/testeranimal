@@ -3,6 +3,19 @@ import pet2 from "@/assets/pets/pet2.png";
 import pet3 from "@/assets/pets/pet3.png";
 import pet4 from "@/assets/pets/pet4.png";
 import pet5 from "@/assets/pets/pet5.jpg";
+import deva1Asset from "@/assets/pets/deva1.png.asset.json";
+import deva2Asset from "@/assets/pets/deva2.png.asset.json";
+import deva3Asset from "@/assets/pets/deva3.png.asset.json";
+import deva4Asset from "@/assets/pets/deva4.jpg.asset.json";
+import deva5Asset from "@/assets/pets/deva5.jpg.asset.json";
+import kenia1Asset from "@/assets/pets/kenia1.jpg.asset.json";
+import kenia2Asset from "@/assets/pets/kenia2.png.asset.json";
+import kenia3Asset from "@/assets/pets/kenia3.png.asset.json";
+import kenia4Asset from "@/assets/pets/kenia4.png.asset.json";
+import kenia5Asset from "@/assets/pets/kenia5.png.asset.json";
+
+const deva = [deva1Asset, deva2Asset, deva3Asset, deva4Asset, deva5Asset].map((a) => a.url);
+const kenia = [kenia1Asset, kenia2Asset, kenia3Asset, kenia4Asset, kenia5Asset].map((a) => a.url);
 
 export type LifeStage = "Cachorro" | "Joven" | "Adulto" | "Senior";
 
@@ -125,7 +138,7 @@ export const pets: Pet[] = [
     id: 4, name: "Deva", gender: "Hembra", size: "Grande",
     birth: "2022", age: "3 años", ageMonths: 36,
     location: "SPAC Torredembarra", ppp: false, breed: "Mix Labrador",
-    image: pet2, gallery: [pet2, pet4, pet1],
+    image: deva[0], gallery: deva,
     ageNeeds: "Adulta joven con energía alta. Necesita ejercicio diario intenso.",
     personalNeeds: "Aventurera. Le gusta pasear y jugar en libertad.",
     environmentNeeds: "Ideal para familias activas o entornos con espacio abierto.",
@@ -138,7 +151,7 @@ export const pets: Pet[] = [
     id: 5, name: "Kenia", gender: "Hembra", size: "Mediano",
     birth: "2021", age: "4 años", ageMonths: 48,
     location: "SPAC Torredembarra", ppp: false, breed: "Mestiza",
-    image: pet5, gallery: [pet5, pet2, pet3],
+    image: kenia[0], gallery: kenia,
     ageNeeds: "Adulta joven. Necesita liberar energía a diario.",
     personalNeeds: "Muy vinculada a las personas. Comportamiento juvenil, requiere actividad.",
     environmentNeeds: "Perfecta para excursiones y una vida activa.",
