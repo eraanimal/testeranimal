@@ -1,21 +1,17 @@
-import pet1 from "@/assets/pets/pet1.png";
-import pet2 from "@/assets/pets/pet2.png";
-import pet3 from "@/assets/pets/pet3.png";
-import pet4 from "@/assets/pets/pet4.png";
-import pet5 from "@/assets/pets/pet5.jpg";
-import deva1Asset from "@/assets/pets/deva1.png.asset.json";
-import deva2Asset from "@/assets/pets/deva2.png.asset.json";
-import deva3Asset from "@/assets/pets/deva3.png.asset.json";
-import deva4Asset from "@/assets/pets/deva4.jpg.asset.json";
-import deva5Asset from "@/assets/pets/deva5.jpg.asset.json";
-import kenia1Asset from "@/assets/pets/kenia1.jpg.asset.json";
-import kenia2Asset from "@/assets/pets/kenia2.png.asset.json";
-import kenia3Asset from "@/assets/pets/kenia3.png.asset.json";
-import kenia4Asset from "@/assets/pets/kenia4.png.asset.json";
-import kenia5Asset from "@/assets/pets/kenia5.png.asset.json";
+const localGallery = (modules: Record<string, string>) =>
+  Object.entries(modules)
+    .sort(([pathA], [pathB]) => pathA.localeCompare(pathB, undefined, { numeric: true }))
+    .map(([, url]) => url);
 
-const deva = [deva1Asset, deva2Asset, deva3Asset, deva4Asset, deva5Asset].map((a) => a.url);
-const kenia = [kenia1Asset, kenia2Asset, kenia3Asset, kenia4Asset, kenia5Asset].map((a) => a.url);
+const pixel = localGallery(import.meta.glob<string>("/src/assets/pets/Pixel/*.{jpg,JPG,jpeg,JPEG,png,PNG}", { eager: true, import: "default", query: "?url" }));
+const sky = localGallery(import.meta.glob<string>("/src/assets/pets/Sky/*.{jpg,JPG,jpeg,JPEG,png,PNG}", { eager: true, import: "default", query: "?url" }));
+const foc = localGallery(import.meta.glob<string>("/src/assets/pets/Foc/*.{jpg,JPG,jpeg,JPEG,png,PNG}", { eager: true, import: "default", query: "?url" }));
+const deva = localGallery(import.meta.glob<string>("/src/assets/pets/Deva/*.{jpg,JPG,jpeg,JPEG,png,PNG}", { eager: true, import: "default", query: "?url" }));
+const kenia = localGallery(import.meta.glob<string>("/src/assets/pets/Kenia/*.{jpg,JPG,jpeg,JPEG,png,PNG}", { eager: true, import: "default", query: "?url" }));
+const marla = localGallery(import.meta.glob<string>("/src/assets/pets/Marla/*.{jpg,JPG,jpeg,JPEG,png,PNG}", { eager: true, import: "default", query: "?url" }));
+const negri = localGallery(import.meta.glob<string>("/src/assets/pets/Negri/*.{jpg,JPG,jpeg,JPEG,png,PNG}", { eager: true, import: "default", query: "?url" }));
+const olaf = localGallery(import.meta.glob<string>("/src/assets/pets/Olaf/*.{jpg,JPG,jpeg,JPEG,png,PNG}", { eager: true, import: "default", query: "?url" }));
+const tom = localGallery(import.meta.glob<string>("/src/assets/pets/Tom/*.{jpg,JPG,jpeg,JPEG,png,PNG}", { eager: true, import: "default", query: "?url" }));
 
 export type LifeStage = "Cachorro" | "Joven" | "Adulto" | "Senior";
 
@@ -99,7 +95,7 @@ export const pets: Pet[] = [
     id: 1, name: "Pixel", gender: "Macho", size: "Mediano",
     birth: "2021", age: "4 años", ageMonths: 48,
     location: "SPAC Torredembarra", ppp: false, breed: "Mestizo",
-    image: pet1, gallery: [pet1, pet3, pet4],
+    image: pixel[0], gallery: pixel,
     ageNeeds: "Adulto joven en plena forma. Ejercicio regular y estimulación mental.",
     personalNeeds: "Ritmo moderado con capacidad de relajarse. Tira poco de la correa.",
     environmentNeeds: "Piso o casa. Disfruta de rutinas equilibradas entre actividad y descanso.",
@@ -112,7 +108,7 @@ export const pets: Pet[] = [
     id: 2, name: "Sky", gender: "Macho", size: "Mediano",
     birth: "2018", age: "7 años", ageMonths: 84,
     location: "SPAC Torredembarra", ppp: false, breed: "Mestizo",
-    image: pet3, gallery: [pet3, pet1, pet4],
+    image: sky[0], gallery: sky,
     ageNeeds: "Adulto sereno. Paseos moderados y controles veterinarios.",
     personalNeeds: "Atención alta hacia su humano. No tira. Ritmo moderado.",
     environmentNeeds: "Ideal para familias. Muy adaptable a distintos hogares.",
@@ -125,7 +121,7 @@ export const pets: Pet[] = [
     id: 3, name: "Foc", gender: "Macho", size: "Grande",
     birth: "10/2022", age: "3 años y 9 meses", ageMonths: 45,
     location: "SPAC Torredembarra", ppp: false, breed: "Mix Boyero de Berna / Labrador",
-    image: pet4, gallery: [pet4, pet1, pet3],
+    image: foc[0], gallery: foc,
     ageNeeds: "Adulto joven con energía media. Necesita paseos y momentos de juego.",
     personalNeeds: "Ritmo moderado, se relaja bien, no tira de la correa.",
     environmentNeeds: "Casa con espacio o piso amplio. Muy adaptable.",
@@ -164,7 +160,7 @@ export const pets: Pet[] = [
     id: 6, name: "Marla", gender: "Hembra", size: "Mediano",
     birth: "2022", age: "3 años", ageMonths: 36,
     location: "SPAC Torredembarra", ppp: false, breed: "Mestiza",
-    image: pet2, gallery: [pet2, pet1, pet5],
+    image: marla[0], gallery: marla,
     ageNeeds: "Adulta joven en buena edad para una vida activa.",
     personalNeeds: "Pasea sin tirar. Energía media, ritmo moderado, sabe relajarse.",
     environmentNeeds: "Se adapta a vida activa o tranquila.",
@@ -177,7 +173,7 @@ export const pets: Pet[] = [
     id: 7, name: "Negri", gender: "Hembra", size: "Mediano",
     birth: "2020", age: "5 años", ageMonths: 60,
     location: "SPAC Torredembarra", ppp: true, breed: "Pit Bull",
-    image: pet4, gallery: [pet4, pet5, pet1],
+    image: negri[0], gallery: negri,
     ageNeeds: "Adulta con energía alta. Ejercicio intenso y desahogo diario.",
     personalNeeds: "Le encanta correr. Después de liberar energía sabe calmarse y explorar.",
     environmentNeeds: "Convive con otro perro. Ideal para persona deportista.",
@@ -190,7 +186,7 @@ export const pets: Pet[] = [
     id: 8, name: "Olaf", gender: "Macho", size: "Grande",
     birth: "12/2022", age: "3 años y 7 meses", ageMonths: 43,
     location: "SPAC Torredembarra", ppp: true, breed: "Mix PPP",
-    image: pet1, gallery: [pet1, pet4, pet3],
+    image: olaf[0], gallery: olaf,
     ageNeeds: "Adulto joven con energía alta. Necesita aprendizaje.",
     personalNeeds: "Tira poco pero requiere refuerzo positivo. Muy juguetón.",
     environmentNeeds: "Requiere evaluar encaje con otros perros del hogar.",
@@ -203,7 +199,7 @@ export const pets: Pet[] = [
     id: 9, name: "Tom", gender: "Macho", size: "Grande",
     birth: "6/2021", age: "5 años y 1 mes", ageMonths: 61,
     location: "SPAC Torredembarra", ppp: false, breed: "Mestizo",
-    image: pet3, gallery: [pet3, pet1, pet4],
+    image: tom[0], gallery: tom,
     ageNeeds: "Adulto con energía alta. Necesita ejercicio y trabajo con correa.",
     personalNeeds: "Tira mucho, aún aprendiendo a caminar con correa. Paciencia y refuerzo positivo.",
     environmentNeeds: "Necesita una familia paciente que le enseñe una vida en libertad.",
