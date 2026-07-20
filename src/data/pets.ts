@@ -71,7 +71,7 @@ export const jurors: JurorProfile[] = [
   { id: "gabriel", name: "Gabriel López", role: "Jurado" },
   { id: "elena", name: "Elena Ruiz", role: "Jurado" },
   { id: "sergi", name: "Sergi Gilabert", role: "Jurado" },
-  { id: "publico", name: "Soy alguien del público", role: "Invitado" },
+  { id: "publico", name: "Soy público", role: "Invitado" },
 ];
 
 export const getLifeStage = (months: number): LifeStage => {
