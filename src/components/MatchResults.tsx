@@ -8,8 +8,6 @@ interface Props {
   onBack: () => void;
 }
 
-const firstName = (name: string) => name.split(" ")[0];
-
 const MatchResults = ({ jurorId, onSelectPet, onBack }: Props) => {
   const juror = jurors.find((j) => j.id === jurorId)!;
   const matches = juryMatches[jurorId];
