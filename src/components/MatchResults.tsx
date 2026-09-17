@@ -34,7 +34,7 @@ const MatchResults = ({ jurorId, onSelectPet, onBack }: Props) => {
         <h2 className="text-3xl md:text-5xl font-extrabold text-foreground">
           {isPublic
             ? "Tenemos un match para ti"
-            : `${firstName(juror.name)}, tienes tus 3 matches`}
+            : "Tienes tus 3 matches"}
         </h2>
         {isPublic && (
           <p className="text-base text-muted-foreground mt-4 max-w-lg mx-auto">
