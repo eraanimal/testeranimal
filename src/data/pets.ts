@@ -118,9 +118,9 @@ export interface Match {
 }
 
 export const jurors: JurorProfile[] = [
-  { id: "gabriel", name: "Soy Jurado", role: "Jurado" },
-  { id: "elena", name: "Soy Jurado", role: "Jurado" },
-  { id: "sergi", name: "Soy Jurado", role: "Jurado" },
+  { id: "gabriel", name: "Soy David Martín", role: "Jurado" },
+  { id: "elena", name: "Gemma Solé Flo", role: "Jurado" },
+  { id: "sergi", name: "Jordi Colet Vernet", role: "Jurado" },
   { id: "publico", name: "Soy público", role: "Invitado" },
 ];
 
