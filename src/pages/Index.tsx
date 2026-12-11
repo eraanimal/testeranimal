@@ -7,12 +7,19 @@ import ProfileSelect from "@/components/ProfileSelect";
 import MatchResults from "@/components/MatchResults";
 import PetProfile from "@/components/PetProfile";
 import ContactScreen from "@/components/ContactScreen";
+import ProfileRecommendationPopup from "@/components/ProfileRecommendationPopup";
 
 const Index = () => {
   const [showWelcome, setShowWelcome] = useState(true);
   const [jurorId, setJurorId] = useState<JurorId | null>(null);
   const [selected, setSelected] = useState<{ pet: Pet; match: Match } | null>(null);
   const [showContact, setShowContact] = useState(false);
+  const [showRecommendation, setShowRecommendation] = useState(false);
+
+  const handleSelectProfile = (id: JurorId) => {
+    setJurorId(id);
+    setShowRecommendation(true);
+  };
 
   const handleSelectPet = (pet: Pet) => {
     if (!jurorId) return;
@@ -32,7 +39,7 @@ const Index = () => {
         <AnimatePresence mode="wait">
           {!jurorId ? (
             <motion.div key="select">
-              <ProfileSelect onSelect={setJurorId} />
+              <ProfileSelect onSelect={handleSelectProfile} />
             </motion.div>
           ) : (
             <motion.div key="results">
@@ -45,6 +52,17 @@ const Index = () => {
           )}
         </AnimatePresence>
       </main>
+
+      {jurorId && showRecommendation && (
+        <ProfileRecommendationPopup
+          jurorId={jurorId}
+          onDismiss={() => setShowRecommendation(false)}
+          onAdopt={() => {
+            setShowRecommendation(false);
+            setShowContact(true);
+          }}
+        />
+      )}
 
       <AnimatePresence>
         {selected && (
